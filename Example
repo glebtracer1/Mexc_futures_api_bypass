@@ -1,0 +1,25 @@
+Установите библиотеку:
+
+bash
+pip install mexc-futures-unlocker
+
+Замените импорт в вашем коде:
+
+python
+# Было (не работает):
+# from pymexc import spot, futures
+
+# Стало (работает!):
+from mexc_futures_unlocker import UnlockedMEXCClient as Futures
+
+Настройте клиента и торгуйте:
+
+python
+client = Futures(api_key="ВАШ_KEY", api_se_secret="ВАШ_SECRET")
+
+# Все методы доступны!
+balance = client.get_account_balance()
+orders = client.get_open_orders(symbol="BTCUSDT")
+klines = client.get_kline_data(symbol="ETHUSDT", interval="1h")
+
+TG @Gpnl1
